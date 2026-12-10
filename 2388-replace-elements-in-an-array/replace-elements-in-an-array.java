@@ -3,22 +3,19 @@ import java.util.*;
 
 class Solution {
     public int[] arrayChange(int[] nums, int[][] operations) {
-        Map<Integer, Integer> map = new HashMap<>();
+        HashMap<Integer, Integer> map = new HashMap<>();
 
         for (int i = 0; i < nums.length; i++) {
             map.put(nums[i], i);
         }
 
         for (int[] op : operations) {
-            int oldValue = op[0];
-            int newValue = op[1];
+            int index = map.get(op[0]);
 
-            int index = map.get(oldValue);
+            nums[index] = op[1];
 
-            nums[index] = newValue;
-
-            map.remove(oldValue);
-            map.put(newValue, index);
+            map.remove(op[0]);
+            map.put(op[1], index);
         }
 
         return nums;
